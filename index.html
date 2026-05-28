@@ -108,6 +108,116 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
       }
+
+      /* ==========================================
+         🌟 EXQUISITE DARK MODE OVERRIDES
+         ========================================== */
+      .dark-mode-active {
+        background-color: #0b0f19 !important;
+        color: #f1f5f9 !important;
+      }
+
+      /* Target the main container frame and cards */
+      .dark-mode-active .bg-white {
+        background-color: #121826 !important; /* Premium Midnight Navy */
+        color: #f1f5f9 !important;
+      }
+
+      /* Shading for inner sections / backdrops */
+      .dark-mode-active .bg-slate-50,
+      .dark-mode-active .bg-slate-100,
+      .dark-mode-active .bg-slate-100\/60,
+      .dark-mode-active .bg-slate-150 {
+        background-color: #090d16 !important; /* Ink Backing */
+      }
+
+      /* Overriding border rules to glowing indigo/slate bounds */
+      .dark-mode-active .border-slate-100,
+      .dark-mode-active .border-slate-150,
+      .dark-mode-active .border-slate-200,
+      .dark-mode-active .border-slate-200\/40,
+      .dark-mode-active .border-slate-200\/60,
+      .dark-mode-active .border-slate-300 {
+        border-color: rgba(51, 65, 85, 0.4) !important;
+      }
+
+      /* Hover states */
+      .dark-mode-active .hover\:bg-slate-50:hover,
+      .dark-mode-active .hover\:bg-slate-100:hover,
+      .dark-mode-active .hover\:bg-indigo-50:hover {
+        background-color: #1a233a !important;
+      }
+
+      /* Text Colors overrides for high contrast readability */
+      .dark-mode-active .text-slate-900,
+      .dark-mode-active .text-slate-800,
+      .dark-mode-active .text-slate-750,
+      .dark-mode-active .text-slate-700 {
+        color: #f8fafc !important;
+      }
+
+      .dark-mode-active .text-slate-600,
+      .dark-mode-active .text-slate-505,
+      .dark-mode-active .text-slate-500,
+      .dark-mode-active .text-slate-450 {
+        color: #94a3b8 !important;
+      }
+
+      .dark-mode-active .text-slate-400,
+      .dark-mode-active .text-slate-300 {
+        color: #64748b !important;
+      }
+
+      /* Form control style overrides */
+      .dark-mode-active input,
+      .dark-mode-active select,
+      .dark-mode-active textarea {
+        background-color: #090d16 !important;
+        color: #f1f5f9 !important;
+        border-color: #1e293b !important;
+      }
+
+      .dark-mode-active input::placeholder,
+      .dark-mode-active textarea::placeholder {
+        color: #475569 !important;
+      }
+
+      /* Custom dialog overlays and modals styling */
+      .dark-mode-active .absolute.inset-0.bg-black\/60,
+      .dark-mode-active .fixed.inset-0.bg-black\/60 {
+        background-color: rgba(0, 0, 0, 0.75) !important;
+      }
+
+      /* Sub components that need light borders or special icons */
+      .dark-mode-active .text-indigo-600 {
+        color: #38bdf8 !important; /* Sky blue / Cyan accent for gorgeous dark contrast! */
+      }
+      .dark-mode-active .bg-indigo-600 {
+        background-color: #0284c7 !important; /* Cyan hover/links */
+      }
+      .dark-mode-active .bg-indigo-50 {
+        background-color: #172554 !important; /* Deep Blue base slot */
+      }
+      .dark-mode-active .bg-indigo-100 {
+        background-color: #1e3a8a !important; /* Blue base slot */
+      }
+      .dark-mode-active .bg-violet-100 {
+        background-color: #2e1065 !important;
+      }
+      .dark-mode-active .text-violet-600 {
+        color: #c084fc !important;
+      }
+      .dark-mode-active .bg-cyan-500\/5 {
+        background-color: rgba(6, 182, 212, 0.1) !important;
+      }
+      .dark-mode-active .bg-amber-100 {
+        background-color: #451a03 !important;
+      }
+
+      /* Special buttons, such as bottom sheet bars */
+      .dark-mode-active .bg-slate-200 {
+        background-color: #334155 !important;
+      }
     </style>
   <script type="importmap">
   {

@@ -34,6 +34,7 @@ import {
   Brain,
   Shield,
   Moon,
+  Sun,
   ArrowLeft,
   Activity,
   Video,
@@ -4073,6 +4074,14 @@ export default function App() {
   const [lang, setLang] = useState<"zh" | "en">("zh");
   const t = translations[lang];
 
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    return localStorage.getItem("nubalance_dark_mode") === "true";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("nubalance_dark_mode", String(isDark));
+  }, [isDark]);
+
   // Global Text/Font Size adjustment state
   const [fontSize, setFontSize] = useState<"sm" | "md" | "lg" | "xl">(() => {
     return (localStorage.getItem("app_font_size") as "sm" | "md" | "lg" | "xl") || "md";
@@ -6298,8 +6307,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex justify-center">
-      <div className="w-full max-w-md bg-white min-h-screen relative flex flex-col shadow-xl border-x border-slate-100">
+    <div className={`min-h-screen flex justify-center transition-all duration-300 ${isDark ? "bg-slate-950" : "bg-slate-50"}`}>
+      <div className={`w-full max-w-md min-h-screen relative flex flex-col shadow-xl border-x transition-all duration-300 ${isDark ? "dark-mode-active bg-slate-900 border-slate-800 text-slate-100" : "bg-white border-slate-100 text-slate-900"}`}>
 
 
         {/* push notification overlay banner */}
@@ -7290,30 +7299,44 @@ export default function App() {
             </div>
           </div>
           {currentPage === "setup" ? (
-            <div className="bg-slate-100 p-1 rounded-full flex gap-1">
+            <div className="flex items-center gap-2">
+              <div className="bg-slate-100 p-1 rounded-full flex gap-1">
+                <button
+                  type="button"
+                  onClick={() => setLang("zh")}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${lang === "zh" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-400"}`}
+                >
+                  繁中
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang("en")}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${lang === "en" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-400"}`}
+                >
+                  EN
+                </button>
+              </div>
               <button
-                onClick={() => setLang("zh")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${lang === "zh" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-400"}`}
+                type="button"
+                onClick={() => setIsDark(!isDark)}
+                className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 active:scale-90 transition-all shadow-sm border border-slate-200/40"
+                title={lang === "zh" ? "切換深淺模式" : "Toggle Theme"}
               >
-                繁中
-              </button>
-              <button
-                onClick={() => setLang("en")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${lang === "en" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-400"}`}
-              >
-                EN
+                {isDark ? <Sun size={18} className="text-amber-500 animate-pulse" /> : <Moon size={18} />}
               </button>
             </div>
           ) : (
             <div className="flex items-center gap-2">
               <div className="bg-slate-100 p-0.5 rounded-full flex gap-0.5">
                 <button
+                  type="button"
                   onClick={() => setLang("zh")}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${lang === "zh" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-400"}`}
                 >
                   繁中
                 </button>
                 <button
+                  type="button"
                   onClick={() => setLang("en")}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${lang === "en" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-400"}`}
                 >
@@ -7321,6 +7344,15 @@ export default function App() {
                 </button>
               </div>
               <button
+                type="button"
+                onClick={() => setIsDark(!isDark)}
+                className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 active:scale-90 transition-all shadow-sm border border-slate-200/40"
+                title={lang === "zh" ? "切換深淺模式" : "Toggle Theme"}
+              >
+                {isDark ? <Sun size={18} className="text-amber-500 animate-pulse" /> : <Moon size={18} />}
+              </button>
+              <button
+                type="button"
                 onClick={() => setCurrentPage("setup")}
                 className="w-10 h-10 bg-white border border-slate-100 rounded-xl flex items-center justify-center text-indigo-600 shadow-sm active:scale-90 transition-all"
               >
