@@ -1,0 +1,7 @@
+{
+  "name": "Remix: final NuBalance Pro: AI Health Mentor",
+  "description": "A comprehensive nutrition and hydration tracking app with personalized targets and AI-inspired meal planning UI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
