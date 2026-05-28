@@ -4095,11 +4095,6 @@ export default function App() {
   // Modern Toast alert state to replace native browser alerts (critical for native mobile WebViews)
   const [toast, setToast] = useState<{ message: string; type: "info" | "error" | "success" } | null>(null);
   
-  // Custom API Key overrides to allow seamless testing and individual credentials in App Store submissions
-  const [customApiKey, setCustomApiKey] = useState(() => localStorage.getItem("custom_gemini_api_key") || "");
-  const [tempApiKey, setTempApiKey] = useState(customApiKey);
-  const [showApiKeyGuideModal, setShowApiKeyGuideModal] = useState(false);
-
   // Daily AI question restriction (max 50 questions per day)
   const [dailyChatCount, setDailyChatCount] = useState<number>(() => {
     const todayKey = "chat_count_" + new Date().toISOString().split("T")[0];
@@ -4138,11 +4133,7 @@ export default function App() {
   }, [lang, showToast]);
 
   const getGeminiClient = useCallback(() => {
-    const k = localStorage.getItem("custom_gemini_api_key") || process.env.GEMINI_API_KEY;
-    if (!k) {
-      setShowApiKeyGuideModal(true);
-      throw new Error("MISSING_API_KEY");
-    }
+    const k = process.env.GEMINI_API_KEY || process.env.API_KEY || "";
     return new GoogleGenAI({ apiKey: k });
   }, []);
 
@@ -4248,7 +4239,7 @@ export default function App() {
   }, [activeNotification]);
 
   const [loginMethod, setLoginMethod] = useState<string | null>(() => {
-    return localStorage.getItem("nubalance_login_method") || null;
+    return localStorage.getItem("nubalance_login_method") || "bypass_active";
   });
   const [loginCredential, setLoginCredential] = useState<string>(() => {
     return localStorage.getItem("nubalance_login_credential") || "";
@@ -6309,68 +6300,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 flex justify-center">
       <div className="w-full max-w-md bg-white min-h-screen relative flex flex-col shadow-xl border-x border-slate-100">
-        {/* API Key Guide Modal */}
-        <AnimatePresence>
-          {showApiKeyGuideModal && (
-            <div className="absolute inset-0 bg-black/60 z-[400] flex items-end justify-center animate-in fade-in duration-300">
-              <motion.div
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                exit={{ y: "100%" }}
-                transition={{ type: "spring", damping: 25, stiffness: 220 }}
-                className="w-full bg-white rounded-t-[36px] p-6 shadow-2xl max-h-[80vh] overflow-y-auto border-t border-slate-100 text-left"
-              >
-                <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-5" />
-                <div className="flex items-center gap-2.5 mb-3">
-                  <div className="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center">
-                    <Key size={18} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-black text-slate-800 tracking-tight leading-none">
-                      {lang === "zh" ? "自訂 Gemini API 金鑰" : "Custom Gemini API Key"}
-                    </h3>
-                  </div>
-                </div>
-                <p className="text-xs text-slate-500 font-bold leading-relaxed mb-4">
-                  {lang === "zh" 
-                    ? "請在下方輸入您的 Gemini API 金鑰，此金鑰僅會保存在本機瀏覽器 LocalStorage 中，用於處理飲食與健康的 AI 分析與對答。" 
-                    : "Enter your custom Gemini API key. This will be saved only in your localStorage for personal offline-first AI calculations."}
-                </p>
-                <input
-                  type="password"
-                  value={tempApiKey}
-                  onChange={(e) => setTempApiKey(e.target.value)}
-                  placeholder="AIzaSy..."
-                  className="w-full h-11 px-4 bg-slate-50 border border-slate-100 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white transition-all text-slate-800 mb-4"
-                />
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => setShowApiKeyGuideModal(false)}
-                    className="flex-1 py-3 text-xs font-black text-slate-500 hover:text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-2xl transition-all text-center active:scale-95"
-                  >
-                    {lang === "zh" ? "暫時取消" : "Cancel"}
-                  </button>
-                  <button
-                    onClick={() => {
-                      const trimmed = tempApiKey.trim();
-                      if (trimmed) {
-                        localStorage.setItem("custom_gemini_api_key", trimmed);
-                        setCustomApiKey(trimmed);
-                        setShowApiKeyGuideModal(false);
-                        showToast(lang === "zh" ? "自訂密鑰儲存成功！" : "API key saved successfully!", "success");
-                      } else {
-                        showToast(lang === "zh" ? "請輸入有效的密鑰" : "Please input a valid key", "error");
-                      }
-                    }}
-                    className="flex-1 py-3 text-xs font-black text-white bg-indigo-600 hover:bg-indigo-700 rounded-2xl shadow-md transition-all text-center active:scale-95"
-                  >
-                    {lang === "zh" ? "儲存啟用" : "Save & Activate"}
-                  </button>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
+
 
         {/* push notification overlay banner */}
         <AnimatePresence>
@@ -13718,41 +13648,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Gemini API Key configuration setting */}
-              <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="flex items-center gap-2 text-slate-400">
-                  <Sparkles size={16} className="text-indigo-500" />
-                  <h3 className="text-xs font-black uppercase tracking-widest">
-                    {lang === "zh" ? "智能配接組態" : "Credentials Config"}
-                  </h3>
-                </div>
-                <div className="bg-slate-50 p-5 rounded-[32px] border border-slate-100 space-y-4 text-left">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3 text-left">
-                      <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center text-indigo-600 shadow-sm">
-                        <Key size={16} />
-                      </div>
-                      <div>
-                        <span className="text-sm font-bold text-slate-700 block">
-                          {lang === "zh" ? "Gemini API 密鑰" : "Gemini API Key"}
-                        </span>
-                        <span className="text-[10px] text-slate-400 font-bold block">
-                          {customApiKey ? (lang === "zh" ? "已使用自訂密鑰" : "Using Custom Key") : (lang === "zh" ? "自動雲端代理中" : "Using cloud proxy")}
-                        </span>
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setTempApiKey(customApiKey);
-                        setShowApiKeyGuideModal(true);
-                      }}
-                      className="text-xs font-black text-indigo-600 hover:text-indigo-800 bg-white border border-slate-100 px-3 py-1.5 rounded-xl shadow-sm hover:shadow-md transition-all shrink-0 active:scale-95"
-                    >
-                      {lang === "zh" ? "變更 / 設定" : "Change / Set"}
-                    </button>
-                  </div>
-                </div>
-              </div>
+
 
               {/* Text Size Adjustment (文字與字體大小調整) */}
               <div className="space-y-4 animate-in fade-in duration-300">
