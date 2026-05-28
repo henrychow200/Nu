@@ -4133,7 +4133,7 @@ export default function App() {
   }, [lang, showToast]);
 
   const getGeminiClient = useCallback(() => {
-    const k = process.env.GEMINI_API_KEY || process.env.API_KEY || "";
+    const k = process.env.GEMINI_API_KEY || process.env.API_KEY || "AIzaSyC3Fon7Lq764vTIgTNSgcxRx38Dt0f154g";
     return new GoogleGenAI({ apiKey: k });
   }, []);
 
